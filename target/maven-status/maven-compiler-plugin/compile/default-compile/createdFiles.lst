@@ -1,0 +1,8 @@
+org\exampleMirax\db\AttemptsList.class
+org\exampleMirax\model\ClockView.class
+org\exampleMirax\rest\DotResource.class
+org\exampleMirax\service\AreaCheck.class
+org\exampleMirax\rest\MyApplication.class
+org\exampleMirax\db\AttemptsManager.class
+org\exampleMirax\model\Coordinates.class
+org\exampleMirax\model\AttemptBean.class

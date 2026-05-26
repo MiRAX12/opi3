@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+
+<h:head>
+    <link rel="stylesheet" id="normal" href="#{resource['styles/styles.css']}"/>
+    <link rel="stylesheet" id="china"
+          href="#{resource['styles/stylesChina.css']}"
+          disabled="disabled"/>
+    <title>3 lab.exe</title>
+    <style>
+        .ui-analog-clock {
+            width: 200px;
+        }
+
+    </style>
+</h:head>
+
+
+<h:body>
+    <h:form>
+        <h:inputHidden id="LastId" styleClass="LastId" value="#{attemptsManager.lastId}" />
+        <h:inputHidden id="LastR" styleClass="LastR" value="#{attemptsManager.lastR}"/>
+        <p:remoteCommand name="updateData" update="@(.LastId) @(.LastR)" process="@this" oncomplete="setPrevR(); setPrevID()"/>
+    </h:form>
+
+    <div class="main">
+        <video id="videoChina" hidden="hidden" muted="muted" loop="loop">
+            <source src="#{resource['/images/video.mp4']}" type="video/mp4"/>
+        </video>
+        <div class="video-bg__content">
+
+            <div class="bg header">Нагорный Николай Викторович Группа:Р3217 Вариант:3678</div>
+            <div class="content">
+                <div class="bg plot">
+                    <canvas class="bg0" id="canvas" width="660" height="660"></canvas>
+                </div>
+                <div class="right">
+                    <div class="bg formContainer">
+                        <div class="bg0 form">
+                            <h:form>
+                                <div id="input-form">
+                                    <h3>Выберите X: </h3>
+                                    <p:inputNumber maxlength="50" minValue="-3" maxValue="5" placeholder="Значение Х" name="xVal" id="xVal" required="true" decimalSeparator="." value="#{attemptsManager.x}">
+                                        <f:validateDoubleRange minimum="-3" maximum="5"/>
+                                    </p:inputNumber>
+                                    <h3>Выберите Y: </h3>
+                                    <p:inputNumber minValue="-4" maxValue="4" id="yValSlider" value="#{attemptsManager.y}">
+                                        <f:validateDoubleRange minimum="-4" maximum="4"/>
+                                    </p:inputNumber>
+                                    <p:slider for="yValSlider" step="1" minValue="-4" maxValue="4"/>
+                                    <h3>Выберите R: </h3>
+                                    <p:inputNumber minValue="1" maxValue="4" id="rValSlider" widgetVar="rInputWidget" data-field="rValue" value="#{attemptsManager.r}">
+                                        <f:validateDoubleRange minimum="1" maximum="4"/>
+                                    </p:inputNumber>
+                                    <p:slider for="rValSlider" step="0.5" minValue="1" maxValue="4" onSlide="drawAxis(ui.value)" onSlideEnd="rInput.value = ui.value">
+                                    </p:slider>
+                                </div>
+                                    <div id="button-form">
+                                        <p:commandButton style="margin: 10px" ajax="true" id="submit" value="Отправить"
+                                                         action="#{attemptsManager.addAttempt}" oncomplete="drawAxis(Number(rInput.value))" update="logTable @form"/>
+                                        <p:commandButton ajax="true" id="reset" value="Очистить"
+                                                         action="#{attemptsManager.clearAttempts()}"
+                                                         update="logTable @form" oncomplete="drawAxis(Number(rInput.value))"/>
+                                        <h:button value="Начальная страница" styleClass="mybutton" outcome="welcome"/>
+                                    </div>
+                            </h:form>
+                        </div>
+                    </div>
+                    <div class="bg log">
+                        <div class="tableContainer">
+                            <p:dataTable id="logTable" value="#{attemptsList}" var="attempt" paginator="true"
+                                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                                         rows="20" lazy="true" paginatorPosition="bottom" paginatorAlwaysVisible="true"
+                                         style="width: 750px" styleClass="logTable" >
+                                <p:ajax event="page" oncomplete="update(); drawAxis(Number(rInput.value))"/>
+
+                                <p:column headerText="ID" style="width: 10%;">
+                                    <h:outputText value="#{attempt.id}"/>
+                                </p:column>
+                                <p:column headerText="X" style="width: 10%;">
+                                    <h:outputText value="#{attempt.x}">...</h:outputText>
+                                </p:column>
+                                <p:column headerText="Y" style="width: 10%;">
+                                    <h:outputText value="#{attempt.y}"/>
+                                </p:column>
+                                <p:column headerText="R" style="width: 10%;">
+                                    <h:outputText value="#{attempt.r}"/>
+                                </p:column>
+                                <p:column headerText="Result" style="width: 15%;">
+                                    <h:outputText value="#{attempt.result}"/>
+                                </p:column>
+                                <p:column headerText="Time" style="width: 30%;">
+                                    <h:outputText value="#{attempt.time}"/>
+                                </p:column>
+                                <p:column headerText="Execution Time" style="width: 25%;">
+                                    <h:outputText value="#{attempt.executionTime}"/>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="shopDiv">
+                    <button id="openShop" hidden="hidden"></button>
+                </div>
+                <div class="changeModeDiv">
+                    <button id="muteButton"></button>
+                    <button id="changeModeButton" hidden="hidden"></button>
+                </div>
+            </div>
+
+            <div id="socialCreditSystem">
+                <h:graphicImage src="#{resource['images/ShopGuy.webm']}" id="socialCreditImage"/>
+                <label id="socialCreditLabel">Your social credit:</label>
+                <label id="creditCounter"> 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000</label>
+            </div>
+        </div>
+
+    </div>
+    <div class="shop" id="shop" hidden="hidden">
+        <div class="shop_container">
+            <div class="shop_body">
+                <video muted="muted" id="ShopGuy">
+                    <source src="#{resource['images/ShopGuy.webm']}"/>
+                </video>
+
+                <div id="greeting"></div>
+                <button>
+
+                </button>
+                <div class="shop_close" id="shop_close">&#10006;</div>
+            </div>
+        </div>
+    </div>
+
+</h:body>
+<h:panelGroup id="drawAxisPanel">
+
+    <p:remoteCommand name="updateTable" update="logTable @(.LastId) @(.LastR)" process="@this"
+                     oncomplete="drawAxis(Number(rInput.value))"/>
+</h:panelGroup>
+
+<h:outputScript library="scripts" name="shop.js"/>
+<h:outputScript library="scripts" name="canvas.js" target="body"/>
+<p:remoteCommand name="addAttempt" action="#{attemptsManager.addAttemptFromJsParams(attemptBean.r)}" update="logTable"
+                 process="@this"/>
+</html>

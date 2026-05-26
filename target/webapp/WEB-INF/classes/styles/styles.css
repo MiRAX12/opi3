@@ -1,0 +1,274 @@
+*{
+    background: #1f1f1f;
+    font-family: Arial, sans-serif;
+    color: #a2bed4;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.bg{
+    background: rgba(80, 85, 90, 0.58);
+}
+
+.bg0{
+    background: rgba(80, 85, 90, 0);
+}
+
+body{
+    margin: 0;
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+}
+
+.header{
+    border-radius: 40px;
+    font-family: Impact, sans-serif;
+    font-size: 28px;
+    color: white;
+    -webkit-text-stroke: 1px #5c5e5d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: fit-content;
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-top: 10px;
+
+}
+
+.content{
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 80vh;
+}
+
+.plot{
+    border-radius: 40px;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 6 2 500px;
+}
+
+#canvas{
+    background: rgba(80, 85, 90, 0);
+}
+
+.log{
+    align-items: flex-start;
+    border-radius: 40px;
+    padding: 10px;
+    flex: 1;
+}
+
+body .ui-datatable thead th, .ui-datatable tbody td,
+.ui-datatable .ui-paginator {
+    background: rgba(60,62,65);
+    color: rgba(163,191,213);
+    font-size: 14px;
+    padding: 10px;
+    text-align: center;
+}
+
+.logTable table{
+    table-layout: fixed;
+    width: 100%;
+}
+
+.tableContainer{
+    overflow: auto;
+    height: 350px;
+    width: fit-content;
+    margin: auto;
+}
+
+.right {
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 4 2 500px;
+    min-width: fit-content;
+}
+
+.right * {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+.formContainer{
+    padding: 10px;
+    border-radius: 40px;
+    margin-bottom: 10px;
+    flex: 1;
+    display: flex;
+    min-width: fit-content;
+    justify-content: center;
+    align-content: center;
+}
+
+.form{
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+}
+
+.form div{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.form *, .log *{
+    background: rgba(80, 85, 90, 0);
+}
+
+#j_idt6{
+    flex-direction: column;
+    display: flex;
+}
+
+#j_idt6 #input-form{
+    width: 175px;
+    justify-self: center;
+    align-self: center;
+}
+
+.mybutton{
+    margin: 10px;
+
+}
+
+#welcomeMain{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#clocks{
+    margin-top: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#j_idt7\:serverTimeOutput{
+    border: 3px solid #a2bed4;
+    margin-top: 50px;
+    border-radius: 20px;
+    padding: 4px;
+    color: white;
+    font-size: 36px;
+}
+
+#button-to-main{
+    margin: auto;
+    justify-items: center;
+}
+
+#j_idt6 #button-form{
+    justify-content: center;
+}
+
+fieldset > div {
+    margin: 2%;
+    display: flex;
+    flex-basis: 450px;
+}
+
+input#xVal_input {
+    border-radius: 20px;
+    border-width: 1px;
+    padding: 4px;
+}
+
+legend::first-letter{
+    font-size: 24px ;
+}
+
+.sendButton{
+    margin: auto;
+    background-color: #56e456;
+    border-radius: 10px;
+    border: 2px;
+    padding: 10px 20px;
+    text-align: center;
+    color: #434242;
+    box-shadow:
+            inset 2px 2px 3px rgb(255 255 255 / 0.6),
+            inset -2px -2px 3px rgb(0 0 0 / 0.6);
+}
+
+.sendButton:hover{
+    background-color: #3fd662;
+}
+
+.sendButton:active{
+    box-shadow:
+            inset -2px -2px 3px rgb(255 255 255 / 0.6),
+            inset 2px 2px 3px rgb(0 0 0 / 0.6);
+}
+
+.changeModeDiv{
+    margin-right: 10px;
+    display: flex;
+    justify-self: flex-end;
+    align-self: flex-end;
+}
+
+#changeModeButton{
+    width: 8vh;
+    height: 4vh;
+    background-size: 100% 100%;
+    background-image: url("/Lab3_maven-1/resources/images/flagChina.png");
+    cursor: pointer;
+
+}
+
+#muteButton{
+    display: none;
+}
+
+#socialCreditSystem{
+    display: none;
+}
+
+#button-to-main .container .blue {
+    border: 2px solid #1976D2;
+    color: #1976D2;
+    &:hover {
+        background-color: #1976D2;
+        color: white;
+        transition: all 0.3s ease-in-out;
+    }
+}
+
+.container{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+    height: 97vh;
+    .toMain{
+
+        outline: none;
+        cursor: pointer;
+        background: none;
+        transition: .5s;
+        font-size: 24px;
+        border-radius: 5px;
+        font-family: "Lato",sans-serif;
+        &:hover{
+            border: none;
+            color: white;
+            font-size: 28px;
+            transform:scale(1.1);
+        }
+    }
+
+}
+

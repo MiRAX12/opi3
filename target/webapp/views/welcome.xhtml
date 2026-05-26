@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+
+<h:head>
+    <h:outputStylesheet library="styles" name="styles.css" />
+    <link rel="stylesheet" id="normal" href="#{resource['styles/styles.css']}"/>
+    <title>
+        3rd laba.com
+    </title>
+    <meta name="author" content="MiRAX"/>
+    <meta name="description"
+          content="An easy way to determine if you
+can hit in a small blue area"/>
+
+    <title>3 lab.exe</title>
+    <style type="text/css">
+        .ui-analog-clock {
+            width: 200px;
+        }
+    </style>
+</h:head>
+
+
+
+<h:body>
+    <div class="bg header">Нагорный Николай Викторович Группа:Р3217 Вариант:3678</div>
+    <h:form>
+        <div id="welcomeMain">
+            <div id="clocks">
+                <div>
+                    <h:inputHidden id="serverTimeUTC" value="#{clockView.formattedTime}"/>
+
+                    <h:outputText id="clientTimeOutput" value="Загрузка..."/>
+                    <p:poll interval="13" listener="#{clockView.updateTime}" update="serverTimeUTC"
+                            oncomplete="updateClock()" autoStart="true"/>
+                </div>
+
+            </div>
+            <div id="button-to-main">
+                <div class="container">
+                    <h:button value="На главную страницу" styleClass="blue toMain" outcome="index"/>
+                </div>
+            </div>
+        </div>
+    </h:form>
+
+</h:body>
+<h:outputScript library="scripts" name="clock.js" target="body"/>
+</html>
